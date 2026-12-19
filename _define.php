@@ -17,9 +17,9 @@ if (isset($this) && is_object($this) && method_exists($this, 'registerModule') &
         'ErrorLogger',
         'Error logger for Dotclear2',
         'Bruno Hondelatte',
-        '8.1',
+        '8.2',
         [
-            'date'        => '2026-11-07T16:48:43+0100',
+            'date'        => '2026-12-19T10:44:44+0100',
             'type'        => 'plugin',
             'requires'    => [['core', '2.39']],
             'permissions' => 'My',

@@ -11,6 +11,7 @@
  * @copyright Franck Paul contact@open-time.net
  * @copyright GPL-2.0 https://www.gnu.org/licenses/gpl-2.0.html
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Plugin\errorlogger;
@@ -115,9 +116,15 @@ class Manage
         }
 
         $head = App::backend()->page()->jsPageTabs('error-logs') .
-            App::backend()->page()->jsJson('errorlogger', ['confirm_delete_logs' => __('Are you sure you want to delete log files ?')]) .
+            App::backend()->page()->jsJson(
+                'errorlogger',
+                [
+                    'confirm_delete_logs' => __('Are you sure you want to delete log files ?'),
+                ]
+            ) .
             My::jsLoad('admin.js') .
-            My::cssLoad('admin.css');
+            My::cssLoad('admin.css') .
+            App::backend()->page()->jsConfirmClose('form-options');
 
         App::backend()->page()->openModule(My::name(), $head);
 
@@ -248,7 +255,7 @@ class Manage
                             (new Para())->items([
                                 (new Submit(['clearfiles']))
                                     ->value(__('Clear log files')),
-                                ... My::hiddenFields(),
+                                ...My::hiddenFields(),
                             ]),
                         ]),
                 ]);
@@ -326,13 +333,12 @@ class Manage
                                 (new Para())->items([
                                     (new Submit(['save']))
                                         ->value(__('Save')),
-                                    ... My::hiddenFields(),
+                                    ...My::hiddenFields(),
                                 ]),
                             ]),
                     ]),
             ])
-        ->render();
-
+            ->render();
         ;
 
         App::backend()->page()->closeModule();

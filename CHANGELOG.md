@@ -1,8 +1,12 @@
 # Changelog
 
-## 8.2 — 2026-12-21
+## 8.3 — 2026-12-21
 
 - Ignore 'Function strftime() is deprecated since 8.1, use IntlDateFormatter::format() instead' message (PHP 8.5+)
+
+## 8.2 — 2026-12-19
+
+- Add form monitoring
 
 ## 8.1 — 2026-11-07
 

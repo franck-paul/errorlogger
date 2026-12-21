@@ -11,6 +11,7 @@
  * @copyright Franck Paul contact@open-time.net
  * @copyright GPL-2.0 https://www.gnu.org/licenses/gpl-2.0.html
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Plugin\errorlogger;
@@ -42,6 +43,7 @@ class ErrorLogger
     private array $ignored_str = [
         // Ignored until PHP 9 full support
         'Function strftime() is deprecated',
+        'Function strftime() is deprecated since 8.1, use IntlDateFormatter::format() instead',
     ];
 
     /**
@@ -52,7 +54,8 @@ class ErrorLogger
         $this->errnos = [
             E_ERROR   => 'ERROR',
             E_WARNING => 'WARNING',
-            E_NOTICE  => 'NOTICE', ];
+            E_NOTICE  => 'NOTICE',
+        ];
 
         if (App::blog()->isDefined()) {
             $date_formats = App::blog()->settings()->get('system')->get('date_formats');
@@ -130,7 +133,8 @@ class ErrorLogger
 
             $this->acknowledge();
             App::backend()->notices()->addSuccessNotice(__('Error Logs acknowledged.'));
-        } elseif ($settings->getBool('annoy_user', false)
+        } elseif (
+            $settings->getBool('annoy_user', false)
             && My::settings()->getBool('annoy_flag', false)
             && !$this->already_annoyed
         ) {
@@ -190,7 +194,7 @@ class ErrorLogger
                                 ->text(__("Don't bother me again")),
                         ]),
                 ])
-            ->render();
+                ->render();
 
             App::backend()->notices()->addWarningNotice($msg, ['divtag' => true, 'with_ts' => false, 'errorlogger' => true]);
             $this->already_annoyed = true;
@@ -273,7 +277,7 @@ class ErrorLogger
 
         if (!$done) {
             $binmsg[] = [
-                ... $msg,
+                ...$msg,
                 $hash,
                 $count,
             ];

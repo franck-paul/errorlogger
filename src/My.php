@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @brief errorlogger, a plugin for Dotclear 2
  *
